@@ -20,5 +20,6 @@ public class Product {
     private Long id;
 	private String name; 
 	private double price;
-
+	//Atributo parte 3
+	private String imageUrl;  
 }
