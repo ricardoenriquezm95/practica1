@@ -15,17 +15,11 @@ public class DataInitializer {
     @Bean
     CommandLineRunner initData(ProductRepo productRepo, StoreRepo storeRepo) {
         return args -> {
+
             if (productRepo.count() == 0) {
-                productRepo.save(new Product(null, "Aceite de oliva 1 L", 9.95,
-                        "https://placehold.co/300x300/png?text=Aceite"));
-                productRepo.save(new Product(null, "Cafe molido 250 g", 3.40,
-                        "https://placehold.co/300x300/png?text=Cafe"));
-                productRepo.save(new Product(null, "Pan de pueblo 800 g", 2.80,
-                        "https://placehold.co/300x300/png?text=Pan"));
-                productRepo.save(new Product(null, "Queso Pera 400 g", 8.75,
-                        "https://placehold.co/300x300/png?text=Queso"));
-                productRepo.save(new Product(null, "Miel 500 g", 6.20,
-                        "https://placehold.co/300x300/png?text=Miel"));
+            	productRepo.save(new Product(null, "Aceite de oliva 1L", 9.95,
+            	        "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Bottle_of_olive_oil.jpg/500px-Bottle_of_olive_oil.jpg",
+            	        "Aceite de oliva virgen extra.", 20));
             }
             if (storeRepo.count() == 0) {
                 storeRepo.save(new Store(null, "DSSShop Centro",

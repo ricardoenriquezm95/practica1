@@ -44,8 +44,13 @@
 
     <!-- Catálogo -->
     <div class="row">
-        <div th:each="product : ${products}" class="col-md-4">
+        <div th:each="product : ${products}" th:if="${product.stock > 0}" class="col-md-4">
             <div class="card mb-4">
+                <img th:if="${product.imageUrl}"
+                     th:src="${product.imageUrl}"
+                     class="card-img-top"
+                     style="height: 200px; object-fit: cover;"
+                     th:alt="${product.name}">
                 <div class="card-body">
 
                     <h5 class="card-title"
@@ -59,6 +64,10 @@
                             0.00
                         </span> €
                     </p>
+					<p class="card-text" th:text="${product.description}">Descripción</p>
+					<p class="card-text text-muted">
+					    En stock: <span th:text="${product.stock}">0</span> uds.
+					</p>
 
                     <!-- Carrito -->
                     <form th:action="@{/cart/add/{id}(id=${product.id})}"

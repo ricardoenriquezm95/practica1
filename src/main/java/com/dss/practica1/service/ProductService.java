@@ -31,5 +31,13 @@ public class ProductService {
 	public void deleteProduct(Long id){
 		productRepo.deleteById(id);
 	}
+
+	public void descontarStock(Product producto, int cantidad){
+		if (cantidad <= 0 || producto.getStock() < cantidad) {
+			throw new IllegalArgumentException("Stock insuficiente de " + producto.getName());
+		}
+		producto.setStock(producto.getStock() - cantidad);
+		productRepo.save(producto);
+	}
 	
 }

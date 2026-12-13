@@ -21,5 +21,7 @@ public class Product {
 	private String name; 
 	private double price;
 	//Atributo parte 3
-	private String imageUrl;  
+	private String imageUrl;
+	private String description;
+	private int stock;
 }

@@ -30,14 +30,38 @@ public class ProductApiController {
     @PostMapping
     public ResponseEntity<Product> createProduct(@RequestBody Product product) {
         if (product.getName() == null || product.getName().isBlank()
-                || product.getPrice() <= 0) {
+                || product.getPrice() <= 0|| product.getStock() < 0) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-                    "Nombre obligatorio y precio mayor que 0");
+                    "Nombre obligatorio, precio mayor que 0 o colocar stock");
         }
         product.setId(null);
         product.setName(product.getName().trim());
         productService.saveProduct(product);
         return ResponseEntity.status(HttpStatus.CREATED).body(product);
+    }
+
+    // Solo ADMIN: modificar un producto existente
+    @PutMapping("/{id}")
+    public ResponseEntity<Product> updateProduct(@PathVariable("id") Long id,
+                                                 @RequestBody Product data) {
+        if (data.getName() == null || data.getName().isBlank()
+                || data.getPrice() <= 0 || data.getStock() < 0) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Nombre obligatorio, precio mayor que 0 y stock valido.");
+        }
+        Product product;
+        try {
+            product = productService.getProductById(id);
+        } catch (NoSuchElementException e) {
+            return ResponseEntity.notFound().build();
+        }
+        product.setName(data.getName().trim());
+        product.setPrice(data.getPrice());
+        product.setStock(data.getStock());
+        product.setDescription(data.getDescription());
+        product.setImageUrl(data.getImageUrl());
+        productService.saveProduct(product);
+        return ResponseEntity.ok(product);
     }
 
     // Solo ADMIN 
